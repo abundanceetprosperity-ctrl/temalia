@@ -66,6 +66,9 @@ a{color:var(--pen)}
 .dark .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .price{font-size:clamp(44px,6vw,64px);font-weight:800;line-height:1}
 .price small{display:block;font-size:18px;font-weight:600;margin-top:8px}
+.tiers{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;max-width:26em}
+.tiers li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,252,240,.18);padding-top:8px}
+.tiers b{color:#ffe45c;white-space:nowrap}
 .dark p{opacity:.85;margin-top:10px}
 .slots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:18px}
 .slots i{aspect-ratio:1;border-radius:6px;background:#ffe45c}
@@ -216,8 +219,13 @@ footer p+p{margin-top:8px}
       <div class="slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
     <div>
-      <div class="price">29–49 € <small>al mes por academia</small></div>
-      <p>Precio orientativo después del piloto, con alumnos ilimitados. Todavía no está decidido: en el formulario puedes decirnos cuánto te encaja.</p>
+      <div class="price">desde 79 € <small>al mes por academia, según el número de alumnos</small></div>
+      <ul class="tiers">
+        <li><span>Hasta 30 alumnos</span><b>79 € / mes</b></li>
+        <li><span>Hasta 100 alumnos</span><b>149 € / mes</b></li>
+        <li><span>Más de 100 alumnos</span><b>249 € / mes</b></li>
+      </ul>
+      <p>Precio orientativo después del piloto. Todavía no está decidido: en el formulario puedes decirnos cuánto te encaja.</p>
     </div>
   </div>
 </section>
@@ -238,7 +246,7 @@ footer p+p{margin-top:8px}
     <details><summary>¿Los alumnos necesitan registrarse?</summary><p>No. Abren el enlace de la lección y estudian. Su nota y su progreso se guardan en su propio navegador.</p></details>
     <details><summary>¿Qué pasa con los datos?</summary><p>Hoy el temario y los resultados no se suben a ningún servidor. Si en la versión de pago guardamos datos para que veas el progreso de cada alumno, te lo explicaremos antes y firmaremos con tu academia el contrato de encargo de tratamiento.</p></details>
     <details><summary>¿Puedo subir temario de una editorial?</summary><p>Solo temario propio o que tengas licencia para usar de esta forma.</p></details>
-    <details><summary>¿Cuánto costará?</summary><p>El precio orientativo es de 29 a 49 € al mes por academia, con alumnos ilimitados. Lo decidiremos con lo que nos digan las academias del piloto.</p></details>
+    <details><summary>¿Cuánto costará?</summary><p>Durante el piloto, nada. Después, el precio orientativo es desde 79 € al mes por academia, según el número de alumnos: 79 € hasta 30 alumnos, 149 € hasta 100 y 249 € a partir de ahí. Lo decidiremos con lo que nos digan las academias del piloto.</p></details>
   </div>
 </section>
 
