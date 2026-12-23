@@ -248,7 +248,7 @@ const App = (() => {
         h('div', { class: 'l-wrap' }, h('div', { class: 'hero-c' },
           h('span', { class: 'badge' }, h('i'), 'Para opositores y academias'),
           h('h1', {}, h('span', { class: 'l1', text: 'Tu tema,' }), h('span', { class: 'l2', text: 'listo para estudiar' })),
-          h('p', { class: 'lead', text: 'Sube el tema de tu oposición en Word y estúdialo de cuatro formas: escúchalo, repásalo con tarjetas, haz un simulacro con nota y practica el examen oral. Todo sale de tu texto: ni una pregunta inventada.' }),
+          h('p', { class: 'lead', text: 'Sube el tema de tu oposición en Word o PDF y estúdialo de cuatro formas: escúchalo, repásalo con tarjetas, haz un simulacro con nota y practica el examen oral. Todo sale de tu texto: ni una pregunta inventada.' }),
           h('div', { class: 'hero-cta' }, h('a', { href: '#/guion', class: 'btn primary lg', text: 'Sube tu tema →' }), h('button', { type: 'button', class: 'btn lg', onclick: () => abrirEjemplo(Guion.TEMAS[0]) }, '▶ Probar con un tema de ejemplo')),
           h('p', { class: 'small', text: 'Sin registro · Tu tema no sale de tu navegador' })))),
       h('section', { class: 'sec', id: 'formas', style: { paddingTop: 0 } }, h('div', { class: 'l-wrap' }, h('div', { class: 'big' },
@@ -264,9 +264,9 @@ const App = (() => {
         h('div', { class: 'shead rv' }, h('div', {}, h('p', { class: 'eyebrow', text: 'Pruébalo ya' }), h('h2', { text: 'Temas de ejemplo' })), h('p', { class: 'lead', text: 'Dos temas de la Constitución, comunes a casi todas las oposiciones. Elige uno y empieza a estudiar.' })),
         h('div', { class: 'usos temas' }, Guion.TEMAS.map(temaCard)))),
       h('section', { class: 'sec', id: 'pasos', style: { paddingTop: 0 } }, h('div', { class: 'l-wrap' },
-        h('div', { class: 'shead rv' }, h('div', {}, h('p', { class: 'eyebrow', text: 'Cómo funciona' }), h('h2', { text: 'Del Word al simulacro' }))),
+        h('div', { class: 'shead rv' }, h('div', {}, h('p', { class: 'eyebrow', text: 'Cómo funciona' }), h('h2', { text: 'Del tema al simulacro' }))),
         h('div', { class: 'steps-rail' },
-          h('div', { class: 'rc rv' }, h('span', { class: 'n', text: '01' }), h('h3', { text: 'Sube tu tema' }), h('p', { text: 'En Word, texto o Markdown. Los títulos «##» se convierten en epígrafes. No sale de tu navegador.' }),
+          h('div', { class: 'rc rv' }, h('span', { class: 'n', text: '01' }), h('h3', { text: 'Sube tu tema' }), h('p', { text: 'En Word, PDF, texto o Markdown. Los títulos «##» se convierten en epígrafes. No sale de tu navegador.' }),
             h('div', { class: 'viz' }, h('div', { class: 'vchips' }, h('span', { class: 'on', text: 'Tema 12.docx' })), h('div', { class: 'mono', text: '## Artículo 1' }))),
           h('div', { class: 'rc rv' }, h('span', { class: 'n', text: '02' }), h('h3', { text: 'Añade tus preguntas' }), h('p', { text: 'Si quieres test, escribe una línea por pregunta y marca la correcta con un asterisco.' }),
             h('div', { class: 'viz' }, h('div', { class: 'mono', text: '? ¿Forma política? | República | *Monarquía parlamentaria' }))),
@@ -310,7 +310,7 @@ const App = (() => {
       h('p', { class: 'small' }, 'NASA, Wikimedia y Openverse no piden clave. Para Pexels y Pixabay (opcional), claves gratis: ', h('a', { href: 'https://www.pexels.com/api/', target: '_blank', rel: 'noopener', text: 'Pexels' }), ' · ', h('a', { href: 'https://pixabay.com/api/docs/', target: '_blank', rel: 'noopener', text: 'Pixabay' }), '. Se guardan solo en tu navegador.'), kpx, kxb);
     conMed.addEventListener('change', () => { medBox.hidden = !conMed.checked; });
     Medios.cargar().then((k) => { kpx.value = k.pexels || ''; kxb.value = k.pixabay || ''; });
-    /* subir apuntes: .txt, .md o .docx se convierten en guion en este mismo navegador */
+    /* subir apuntes: .txt, .md, .docx o .pdf se convierten en guion en este mismo navegador */
     const archivo = h('input', { type: 'file', accept: Apuntes.ACEPTA, hidden: true, 'aria-label': 'Subir el tema' });
     const cargar = async (f) => {
       if (!f) return;
@@ -333,7 +333,7 @@ const App = (() => {
     ta.addEventListener('drop', (e) => { if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) { e.preventDefault(); cargar(e.dataTransfer.files[0]); } });
     const subir = h('div', { class: 'guion-subir' },
       h('button', { class: 'btn', type: 'button', onclick: () => archivo.click() }, '📄 Subir el tema'),
-      h('span', { class: 'small', text: 'Word (.docx), texto (.txt) o Markdown (.md). También puedes arrastrar el archivo aquí. No sale de tu navegador. Sube solo temarios tuyos o que tengas permiso para usar.' }), archivo);
+      h('span', { class: 'small', text: 'Word (.docx), PDF, texto (.txt) o Markdown (.md). Los PDF escaneados (fotos de páginas) no se leen. También puedes arrastrar el archivo aquí. No sale de tu navegador. Sube solo temarios tuyos o que tengas permiso para usar.' }), archivo);
     const upd = () => {
       const g = Guion.parse(ta.value, modo.value);
       const esc = g.caps.reduce((a, c) => a + c.escenas.length, 0);
@@ -381,7 +381,7 @@ const App = (() => {
     upd();
     app.append(shell('guion', h('div', { class: 'page' },
       h('div', { class: 'page-head' }, h('div', {}, h('p', { class: 'eyebrow', text: 'Tema → lección' }), h('h1', { text: 'Sube tu tema' }))),
-      h('p', { class: 'lead', text: 'Sube el tema en Word o pega el texto. Las líneas con ## son epígrafes y cada párrafo, una parte. Para las preguntas tipo test, escribe una línea por pregunta: ? Pregunta | opción | *la correcta | opción. Al convertirlo se abre el modo estudio.' }),
+      h('p', { class: 'lead', text: 'Sube el tema en Word o PDF, o pega el texto. Las líneas con ## son epígrafes y cada párrafo, una parte. Para las preguntas tipo test, escribe una línea por pregunta: ? Pregunta | opción | *la correcta | opción. Al convertirlo se abre el modo estudio.' }),
       h('div', { class: 'guion-grid' },
         h('div', { class: 'guion-col' }, subir, tit, ta, info),
         h('div', { class: 'guion-col side-opts' },
@@ -496,7 +496,7 @@ const App = (() => {
     app.append(shell('panel', h('div', { class: 'page' },
       h('div', { class: 'hello' }, h('h1', { text: (hour < 14 ? '¡Buenos días!' : hour < 21 ? '¡Buenas tardes!' : '¡Buenas noches!') + ' ¿Qué estudiamos hoy?' })),
       h('div', { class: 'starts' },
-        big('📄', 'Sube tu tema', 'Word, texto o Markdown: se convierte en lección', '#/guion', null, 'main-start'),
+        big('📄', 'Sube tu tema', 'Word, PDF o texto: se convierte en lección', '#/guion', null, 'main-start'),
         big('📜', 'Temas de ejemplo', 'Prueba con la Constitución', '#/ejemplos'),
         big('🧩', 'Presentaciones', PLANTILLAS.length + ' diseños para clase, empresa y eventos', '#/plantillas'),
         big('⬆', 'Importar archivo', 'Abre un tema que te haya pasado tu academia (.temalia.json)', null, () => fileIn.click())),

@@ -1,0 +1,3 @@
+pdf.js 6.5.438 (paquete pdfjs-dist, versión «legacy» para navegadores más antiguos)
+De Mozilla: https://github.com/mozilla/pdf.js
+Licencia: Apache 2.0 (ver LICENSE). Temalia lo usa sin cambios, solo para leer el texto de los PDF en el navegador.
